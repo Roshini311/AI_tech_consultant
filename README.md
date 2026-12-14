@@ -40,7 +40,7 @@ Push-Location frontend; npm install; Pop-Location
 
 Each service initializes its own SQLite database automatically under `data/` (`task1_knowledge.db`, `task2_inbox.db`, `task3_scope.db`) on first startup.
 
-## One-Command Startup
+## One-Command Startup & Deployment
 
 ```powershell
 npm run dev
@@ -51,6 +51,10 @@ Or with Docker Compose:
 ```powershell
 docker compose up --build
 ```
+
+[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/Roshini311/AI_tech_consultant#VITE_TASK1_URL=&VITE_TASK2_URL=&VITE_TASK3_URL=)
+
+*(Netlify builds and hosts `frontend/` using root [`netlify.toml`](netlify.toml); set `VITE_TASK1_URL`, `VITE_TASK2_URL`, and `VITE_TASK3_URL` to your deployed backend URLs.)*
 
 - Dashboard UI: `http://localhost:5173`
 - Task 1 Swagger Docs: `http://localhost:8001/docs`

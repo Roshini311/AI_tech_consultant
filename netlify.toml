@@ -1,0 +1,19 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  base = "frontend"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[template.environment]
+  VITE_TASK1_URL = "Public HTTPS URL of Task 1 Knowledge Brain (FastAPI :8001)"
+  VITE_TASK2_URL = "Public HTTPS URL of Task 2 Inbox Agent (Express :8002)"
+  VITE_TASK3_URL = "Public HTTPS URL of Task 3 Meeting to Scope (FastAPI :8003)"
