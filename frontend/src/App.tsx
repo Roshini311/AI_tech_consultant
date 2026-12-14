@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { Component, ErrorInfo, ReactNode, useEffect, useState } from "react";
 import { LayoutDashboard, BookOpen, Mail, FileText, BarChart3, Cpu } from "lucide-react";
-import { apiJson, TASK1_URL } from "./api";
+import { apiJson, BACKENDS_CONFIGURED, TASK1_URL } from "./api";
 import { OverviewPage } from "./pages/OverviewPage";
 import { KnowledgeBrainPage } from "./pages/KnowledgeBrainPage";
 import { InboxAgentPage } from "./pages/InboxAgentPage";
@@ -9,13 +9,50 @@ import { EvaluationPage } from "./pages/EvaluationPage";
 
 type TabId = "overview" | "knowledge" | "inbox" | "meeting" | "evaluation";
 
+class PageErrorBoundary extends Component<
+  { children: ReactNode; resetKey: string },
+  { error: Error | null }
+> {
+  state: { error: Error | null } = { error: null };
+
+  static getDerivedStateFromError(error: Error) {
+    return { error };
+  }
+
+  componentDidUpdate(prevProps: { resetKey: string }) {
+    if (prevProps.resetKey !== this.props.resetKey && this.state.error) {
+      this.setState({ error: null });
+    }
+  }
+
+  componentDidCatch(error: Error, info: ErrorInfo) {
+    console.error("UI ErrorBoundary caught:", error, info);
+  }
+
+  render() {
+    if (this.state.error) {
+      return (
+        <div className="rounded-xl border border-rose-200 bg-rose-50 p-6 text-sm text-rose-900">
+          <h2 className="font-semibold text-base">Unable to render this view</h2>
+          <p className="mt-1">{this.state.error.message}</p>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 export function App() {
   const [tab, setTab] = useState<TabId>("overview");
   const [aiMode, setAiMode] = useState<string>("checking");
 
   useEffect(() => {
+    if (!TASK1_URL) {
+      setAiMode("unconfigured");
+      return;
+    }
     apiJson<{ ai_mode: string }>(`${TASK1_URL}/health`)
-      .then((h) => setAiMode(h.ai_mode))
+      .then((h) => setAiMode(h.ai_mode ?? "unknown"))
       .catch(() => setAiMode("offline"));
   }, []);
 
@@ -64,6 +101,13 @@ export function App() {
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0">
+        {!BACKENDS_CONFIGURED && (
+          <div className="border-b border-blue-200 bg-blue-50 px-6 py-2.5 text-xs text-blue-900">
+            <strong>Backend Services Not Configured for Cloud Host:</strong> Set{" "}
+            <code>VITE_TASK1_URL</code>, <code>VITE_TASK2_URL</code>, and <code>VITE_TASK3_URL</code> in Netlify Site
+            Environment Variables to connect your deployed APIs, or run locally via <code>npm run dev</code>.
+          </div>
+        )}
         {aiMode === "mock" && (
           <div className="border-b border-amber-200 bg-amber-50 px-6 py-2 text-xs text-amber-900">
             <strong>Development Mock AI Mode Active:</strong> <code>ANTHROPIC_API_KEY</code> is not configured.
@@ -72,11 +116,13 @@ export function App() {
           </div>
         )}
         <main className="flex-1 p-5 md:p-8 max-w-7xl w-full mx-auto">
-          {tab === "overview" && <OverviewPage onNavigate={setTab} />}
-          {tab === "knowledge" && <KnowledgeBrainPage />}
-          {tab === "inbox" && <InboxAgentPage />}
-          {tab === "meeting" && <MeetingScopePage />}
-          {tab === "evaluation" && <EvaluationPage />}
+          <PageErrorBoundary resetKey={tab}>
+            {tab === "overview" && <OverviewPage onNavigate={setTab} />}
+            {tab === "knowledge" && <KnowledgeBrainPage />}
+            {tab === "inbox" && <InboxAgentPage />}
+            {tab === "meeting" && <MeetingScopePage />}
+            {tab === "evaluation" && <EvaluationPage />}
+          </PageErrorBoundary>
         </main>
       </div>
     </div>

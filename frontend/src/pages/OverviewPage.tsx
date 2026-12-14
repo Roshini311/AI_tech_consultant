@@ -30,9 +30,9 @@ export function OverviewPage({ onNavigate }: OverviewProps) {
     setT2Health(h2.status === "fulfilled" ? h2.value : null);
     setT3Health(h3.status === "fulfilled" ? h3.value : null);
     setEvalCounts({
-      t1: e1.status === "fulfilled" ? e1.value.executed_count : 0,
-      t2: e2.status === "fulfilled" ? e2.value.executed_count : 0,
-      t3: e3.status === "fulfilled" ? e3.value.executed_count : 0,
+      t1: e1.status === "fulfilled" ? Number(e1.value.executed_count || 0) : 0,
+      t2: e2.status === "fulfilled" ? Number(e2.value.executed_count || 0) : 0,
+      t3: e3.status === "fulfilled" ? Number(e3.value.executed_count || 0) : 0,
     });
     setLoading(false);
   }
