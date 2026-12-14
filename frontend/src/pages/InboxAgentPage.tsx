@@ -68,16 +68,21 @@ export function InboxAgentPage() {
           recent_feedback: Array<Record<string, unknown>>;
         }>(`${TASK2_URL}/feedback`),
       ]);
-      setEmails(emRes.emails);
-      setApprovals(appRes);
-      setFeedback(fbRes);
+      const emailList = emRes.emails ?? [];
+      setEmails(emailList);
+      setApprovals({ threshold: appRes.threshold ?? 20, categories: appRes.categories ?? [] });
+      setFeedback({
+        total_feedback_records: fbRes.total_feedback_records ?? 0,
+        recurring_corrections: fbRes.recurring_corrections ?? [],
+        recent_feedback: fbRes.recent_feedback ?? [],
+      });
       if (!keepSelection || !selectedId) {
-        if (emRes.emails[0]) {
-          setSelectedId(emRes.emails[0].id);
-          setEditedText(emRes.emails[0].latest_draft?.suggested_response ?? "");
+        if (emailList[0]) {
+          setSelectedId(emailList[0].id);
+          setEditedText(emailList[0].latest_draft?.suggested_response ?? "");
         }
       } else {
-        const cur = emRes.emails.find((e) => e.id === selectedId);
+        const cur = emailList.find((e) => e.id === selectedId);
         if (cur?.latest_draft) {
           setEditedText(cur.latest_draft.suggested_response);
         }

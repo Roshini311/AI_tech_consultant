@@ -48,9 +48,9 @@ export function KnowledgeBrainPage() {
         ),
       ]);
       setIngestionStatus(st);
-      setArticles(art.articles);
-      setEscalations(esc.escalations);
-      setExpertKnowledge(esc.expert_knowledge);
+      setArticles(art.articles ?? []);
+      setEscalations(esc.escalations ?? []);
+      setExpertKnowledge(esc.expert_knowledge ?? []);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to load Knowledge Brain data");
     }

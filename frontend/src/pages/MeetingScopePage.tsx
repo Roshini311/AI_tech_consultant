@@ -119,12 +119,14 @@ export function MeetingScopePage() {
         apiJson<{ transcripts: Array<{ filename: string; content: string }> }>(`${TASK3_URL}/sample-transcripts`),
         apiJson<{ projects: ProjectSummary[] }>(`${TASK3_URL}/projects`),
       ]);
-      setSamples(sampRes.transcripts);
-      setProjects(projRes.projects);
-      if (!transcript && sampRes.transcripts[0]) {
-        setTranscript(sampRes.transcripts[0].content);
+      const sampleList = sampRes.transcripts ?? [];
+      const projectList = projRes.projects ?? [];
+      setSamples(sampleList);
+      setProjects(projectList);
+      if (!transcript && sampleList[0]) {
+        setTranscript(sampleList[0].content);
       }
-      const targetId = selectId ?? (selectedProjId || projRes.projects[0]?.id || "");
+      const targetId = selectId ?? (selectedProjId || projectList[0]?.id || "");
       if (targetId) {
         setSelectedProjId(targetId);
         const det = await apiJson<ProjectDetail>(`${TASK3_URL}/projects/${targetId}`);

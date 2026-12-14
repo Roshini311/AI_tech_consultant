@@ -37,9 +37,9 @@ export function EvaluationPage() {
       apiJson<{ runs: EvalRunRow[] }>(`${TASK3_URL}/evaluation/results`),
     ]);
     setRunsByTask({
-      task1: r1.status === "fulfilled" ? r1.value.runs : [],
-      task2: r2.status === "fulfilled" ? r2.value.runs : [],
-      task3: r3.status === "fulfilled" ? r3.value.runs : [],
+      task1: r1.status === "fulfilled" && Array.isArray(r1.value.runs) ? r1.value.runs : [],
+      task2: r2.status === "fulfilled" && Array.isArray(r2.value.runs) ? r2.value.runs : [],
+      task3: r3.status === "fulfilled" && Array.isArray(r3.value.runs) ? r3.value.runs : [],
     });
   }
 
