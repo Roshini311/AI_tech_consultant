@@ -1,0 +1,74 @@
+services:
+  task1-knowledge-brain:
+    build:
+      context: ./task1-knowledge-brain
+      dockerfile: Dockerfile
+    ports:
+      - "8001:8001"
+    env_file:
+      - .env
+    environment:
+      - TASK1_DB_PATH=/app/data/task1_knowledge.db
+      - TASK1_RAW_DATA_DIR=/app/data/knowledge_raw
+      - TASK1_IMAGES_DIR=/app/data/knowledge_images
+    volumes:
+      - ./data:/app/data
+      - ./shared:/app/shared:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  task2-inbox-agent:
+    build:
+      context: ./task2-inbox-agent
+      dockerfile: Dockerfile
+    ports:
+      - "8002:8002"
+    env_file:
+      - .env
+    environment:
+      - KNOWLEDGE_BRAIN_URL=http://task1-knowledge-brain:8001
+      - TASK2_DB_PATH=/app/data/task2_inbox.db
+    volumes:
+      - ./data:/app/data
+      - ./sample-data:/app/sample-data:ro
+      - ./shared:/app/shared:ro
+    depends_on:
+      task1-knowledge-brain:
+        condition: service_healthy
+
+  task3-meeting-to-scope:
+    build:
+      context: ./task3-meeting-to-scope
+      dockerfile: Dockerfile
+    ports:
+      - "8003:8003"
+    env_file:
+      - .env
+    environment:
+      - KNOWLEDGE_BRAIN_URL=http://task1-knowledge-brain:8001
+      - TASK3_DB_PATH=/app/data/task3_scope.db
+    volumes:
+      - ./data:/app/data
+      - ./sample-data:/app/sample-data:ro
+      - ./shared:/app/shared:ro
+    depends_on:
+      task1-knowledge-brain:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_TASK1_URL=http://localhost:8001
+      - VITE_TASK2_URL=http://localhost:8002
+      - VITE_TASK3_URL=http://localhost:8003
+    depends_on:
+      - task1-knowledge-brain
+      - task2-inbox-agent
+      - task3-meeting-to-scope

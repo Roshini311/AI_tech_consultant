@@ -1,0 +1,14 @@
+Meeting: Meeting C — Follow-Up to Meeting A (Scope Revisions & Timeline Change)
+Client: IndustrialPartsDir (Daniel Foster, VP Digital)
+Consultant: Priya Sharma (Lead Solutions Architect)
+Date: 2026-10-14
+
+[00:00:15] Priya Sharma: Thanks for reconnecting, Daniel. We have your approved baseline from Meeting A and want to review any updates before finalizing development.
+[00:00:58] Daniel Foster: Yes, our executive team reviewed the baseline and we have four important changes.
+[00:01:30] Daniel Foster: First, we are REMOVING the saved-search email alerts requirement. Our email marketing team will handle digests separately in HubSpot, so drop saved-search email alerts from this project completely.
+[00:02:45] Daniel Foster: Second, we need to MODIFY the location radius search requirement: instead of US zip codes only, it must support multi-country postal codes across US, Canada, and the UK.
+[00:04:00] Daniel Foster: Third, we are ADDING two new items: (1) AI-assisted search autocomplete suggestions in the main search bar, and (2) a WCAG 2.1 AA accessibility compliance audit and keyboard-navigation fixes across the search and mobile header components.
+[00:05:25] Daniel Foster: Oh, and our CEO asked if we could also bundle a brand-new native iOS and Android mobile app published to the App Store as part of this same sprint—let's bring that up too.
+[00:06:15] Priya Sharma: Thanks for flagging that. A native iOS/Android App Store build is significantly outside the web directory scope we agreed on in Meeting A, so I will flag that as an out-of-scope item for a separate phase unless you want a separate estimate.
+[00:07:05] Daniel Foster: Makes sense, let's treat the native mobile app as out-of-scope for now. However, we DO have a major timeline change: instead of the 6-week November 16 launch, we need the revised web scope delivered in 4 weeks, by November 2, 2026, ahead of our annual trade show.
+[00:08:20] Priya Sharma: Noted. Pulling the delivery date forward from November 16 to November 2 while adding autocomplete and WCAG AA fixes creates schedule risk and requires recalculating estimates and confirming parallel QA resources.

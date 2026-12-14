@@ -1,0 +1,51 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AI Tech Consultant Shared API Contracts",
+  "version": "1.0.0",
+  "services": {
+    "knowledge_brain": {
+      "port": 8001,
+      "base_url_env": "KNOWLEDGE_BRAIN_URL",
+      "endpoints": {
+        "health": "GET /health",
+        "query": "POST /query",
+        "ingestion_run": "POST /ingestion/run",
+        "ingestion_status": "GET /ingestion/status",
+        "escalations_create": "POST /escalations",
+        "escalations_resolve": "POST /escalations/{id}/resolve",
+        "escalations_list": "GET /escalations"
+      }
+    },
+    "inbox_agent": {
+      "port": 8002,
+      "base_url_env": "INBOX_AGENT_URL"
+    },
+    "meeting_to_scope": {
+      "port": 8003,
+      "base_url_env": "MEETING_SCOPE_URL"
+    },
+    "frontend": {
+      "port": 5173
+    }
+  },
+  "enums": {
+    "answer_status": ["answered", "partial", "insufficient_evidence", "error"],
+    "ai_mode": ["live", "mock"],
+    "email_categories": [
+      "how_to",
+      "troubleshooting",
+      "project_request",
+      "refund_cancellation",
+      "complaint",
+      "quotation",
+      "follow_up"
+    ],
+    "risk_levels": ["low", "medium", "high", "critical"],
+    "feasibility_classifications": [
+      "existing_configuration",
+      "existing_feature_with_limitations",
+      "potential_custom_development",
+      "needs_clarification"
+    ]
+  }
+}

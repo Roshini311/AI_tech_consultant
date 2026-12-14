@@ -1,0 +1,15 @@
+Meeting: Meeting B — E-Commerce Checkout, Order Notifications & Payment Integration
+Client: ArtisanCraft Market (Elena Conti, Head of Operations)
+Consultant: Priya Sharma (Lead Solutions Architect)
+Date: 2026-10-08
+
+[00:00:22] Priya Sharma: Hi Elena, let's walk through your e-commerce checkout, order notifications, and payment integration requirements.
+[00:01:10] Elena Conti: Sure. Right now we only accept manual invoices. First, we need Stripe payment gateway integration supporting credit cards, Apple Pay, and promo/coupon codes at checkout.
+[00:02:25] Priya Sharma: Do you need recurring subscriptions as well or only one-time product orders?
+[00:02:50] Elena Conti: Both—members pay an annual directory listing fee plus buyers place one-time product orders. Also, Stripe webhooks must reliably update order and membership statuses on renewal or failure.
+[00:04:05] Elena Conti: Second area is checkout UX. Right now applying a coupon code sometimes stalls on a spinner, and guests have to create a full account before paying. We want a streamlined single-page guest checkout flow with clear inline validation.
+[00:05:30] Priya Sharma: Understood. What about order notifications?
+[00:06:00] Elena Conti: Every completed order must send an instant branded confirmation email to the buyer, a fulfillment alert email to the seller, and a JSON webhook payload to our warehouse fulfillment service.
+[00:07:20] Priya Sharma: Are there tax or invoicing requirements?
+[00:07:45] Elena Conti: Yes, EU and UK buyers require downloadable PDF receipts showing VAT breakdown. That is medium priority, while Stripe checkout and order notifications are high priority.
+[00:08:55] Priya Sharma: Let's note constraints: PCI compliance means we must rely strictly on Stripe Elements/Checkout without storing raw card numbers, and the client must provide verified Stripe live keys and webhook signing secrets before UAT. Target delivery is 7 weeks.

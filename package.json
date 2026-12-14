@@ -1,0 +1,10 @@
+{
+  "name": "ai-tech-consultant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI Tech Consultant - Applied AI & Agentic AI Capstone Project",
+  "scripts": {
+    "dev": "powershell -ExecutionPolicy Bypass -File ./start.ps1",
+    "test": "powershell -ExecutionPolicy Bypass -File ./run-tests.ps1"
+  }
+}

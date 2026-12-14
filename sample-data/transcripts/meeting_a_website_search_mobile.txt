@@ -1,0 +1,18 @@
+Meeting: Meeting A — Website Search, Filters & Mobile Experience Discovery
+Client: IndustrialPartsDir (Daniel Foster, VP Digital)
+Consultant: Priya Sharma (Lead Solutions Architect)
+Date: 2026-10-05
+
+[00:00:18] Priya Sharma: Thanks for joining, Daniel. Today we want to lock down what you need for the directory search, filtering, and mobile UX upgrade.
+[00:01:05] Daniel Foster: Our biggest pain point is search discovery. Right now visitors can only pick one top-level category. We need a multi-facet search sidebar where buyers can filter simultaneously by Category, Sub-category, Certification (ISO-9001, UL), and Lead Time.
+[00:02:12] Priya Sharma: Got it. Should location radius filtering also be part of the sidebar?
+[00:02:40] Daniel Foster: Yes, definitely. Visitors need keyword plus location radius filtering using US zip codes and Google Maps autocomplete. That is high priority.
+[00:03:55] Daniel Foster: Second requirement: buyers asked for saved-search email alerts so they get a weekly digest when new matching suppliers join. Let's include saved-search email alerts in Phase 1.
+[00:05:10] Priya Sharma: Let's talk about mobile experience. What issues are visitors hitting?
+[00:05:42] Daniel Foster: On mobile viewports around 375px wide, the hamburger navigation overlaps our header logo and the search bar gets clipped. We need a responsive mobile header fix and mobile-optimized search result cards with a sticky "Request Quote" button.
+[00:07:15] Priya Sharma: Any design or performance constraints we should record?
+[00:07:45] Daniel Foster: All changes must work within our existing Brilliant Directories theme without breaking member profile URLs, and mobile search pages must render cleanly without horizontal scrolling.
+[00:08:50] Priya Sharma: What is your target launch date for this scope?
+[00:09:12] Daniel Foster: We are aiming for a 6-week delivery window, targeting November 16, 2026. Let's assume our team will supply updated brand SVG logo files and Google Maps API credentials by next Monday.
+[00:10:20] Priya Sharma: Decision confirmed: we will scope multi-facet filters, location radius search, saved-search email alerts, and responsive mobile header/cards for a 6-week target ending November 16, 2026. One open question: do certification tags already exist as member custom fields in your database?
+[00:11:02] Daniel Foster: Not yet—we need to confirm whether those live in Form Manager or an external ERP spreadsheet.
